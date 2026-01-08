@@ -6,7 +6,7 @@ The project treats infrastructure as code (IaC), using **Ansible** to manage a f
 
 ## 📚 Documentation Map
 
-### 1. [Architecture & Stack](Architecture-and-Stack)
+### 1. [Architecture & Stack](Architecture-&-Stack)
 * **The Runtime View:** How data flows from the edge sensors to the core.
 * **The DevOps View:** How we use Ansible, ZeroTier, and Docker to manage the fleet.
 * **The MLOps Pipeline:** How raw data is trained on workstations and deployed to the edge.
