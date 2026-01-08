@@ -24,7 +24,7 @@ The project treats infrastructure as code (IaC), using **Ansible** to manage a f
 
 | Node | Role | Hardware | Location | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **Tower Core** | Aggregator | RPi 5 (8GB) + NVMe | Espoo (Lab) | 🟢 Active |
+| **Tower Core** | Aggregator | RPi 5 (16GB) + 1TB NVMe | Keimola (Lab) | 🟢 Active |
 | **Sensor-North** | RTK Base | RPi 4 (4GB) | Keimola | 🟢 Active |
 | **Sensor-West** | Monitor | RPi 4 (Planned) | Jorvas | 🟡 Upgrading |
 | **Sensor-East** | Monitor | RPi 4 (Planned) | Sibbo | ⚪ Planned |
