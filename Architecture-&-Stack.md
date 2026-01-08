@@ -72,3 +72,42 @@ graph TD
     class North,West,East sensor;
     class MQTT,Inference,Storage,Telegraf,InfluxDB,Grafana core;
     class Jupyter,Training dev;
+```
+
+2. The DevOps Stack (Ansible View)
+How we maintain the fleet using Infrastructure as Code.
+
+We use Ansible to manage the entire lifecycle of the grid. This ensures that our configuration is reproducible, version-controlled, and consistent across all nodes.
+
+<details> <summary><b>🛠️ Click to view/edit Mermaid Source Code</b></summary>
+
+graph TD
+    subgraph Control_Node ["💻 Control Node (Developer Laptop)"]
+        User[User / Developer] --> |"1. Run 'make deploy'"| Makefile
+        Makefile --> |"2. Activates"| Venv[Python Virtual Env]
+        Venv --> |"3. Executes"| Ansible[Ansible Playbook]
+        
+        Ansible --> |"Reads Settings"| Config[ansible.cfg]
+        Ansible --> |"Reads Targets"| Inventory[hosts.prod]
+        Ansible --> |"Decrypts Secrets"| Vault[Ansible Vault]
+    end
+
+    subgraph The_Playbook ["📜 The Plan (site.yml)"]
+        Ansible --> Role1[Common / ZeroTier]
+        Ansible --> Role2[Sensor Node Role]
+        Ansible --> Role3[Tower Core Role]
+    end
+
+    subgraph "🍓 Managed Nodes"
+        Role1 --> |"Base Config"| AllNodes[All Pis]
+        Role2 --> |"Deploy Decoder"| Sensors[Sensor North/West]
+        Role3 --> |"Deploy TIG Stack & Inference"| Tower[Tower Core]
+    end
+
+    classDef tech fill:#e1f5fe,stroke:#01579b,stroke-width:2px;
+    classDef file fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
+    class Venv,Ansible,AllNodes tech;
+    class Config,Inventory,Vault,Makefile file;
+
+</details>
+
