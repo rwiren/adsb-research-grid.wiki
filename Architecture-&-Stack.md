@@ -72,15 +72,20 @@ graph TD
     class North,West,East sensor;
     class MQTT,Inference,Storage,Telegraf,InfluxDB,Grafana core;
     class Jupyter,Training dev;
-```
+````
 
-2. The DevOps Stack (Ansible View)
-How we maintain the fleet using Infrastructure as Code.
 
-We use Ansible to manage the entire lifecycle of the grid. This ensures that our configuration is reproducible, version-controlled, and consistent across all nodes.
+## 2. The DevOps Stack (Ansible View)
+*How we maintain the fleet using Infrastructure as Code.*
 
-<details> <summary><b>🛠️ Click to view/edit Mermaid Source Code</b></summary>
+We use **Ansible** to manage the entire lifecycle of the grid. This ensures that our configuration is reproducible, version-controlled, and consistent across all nodes.
 
+[![DevOps Automation Diagram](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_devops_pipeline.jpg)](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_devops_pipeline.jpg)
+
+<details>
+<summary><b>🛠️ Click to view/edit Mermaid Source Code</b></summary>
+
+```mermaid
 graph TD
     subgraph Control_Node ["💻 Control Node (Developer Laptop)"]
         User[User / Developer] --> |"1. Run 'make deploy'"| Makefile
@@ -108,6 +113,14 @@ graph TD
     classDef file fill:#fff9c4,stroke:#fbc02d,stroke-width:2px;
     class Venv,Ansible,AllNodes tech;
     class Config,Inventory,Vault,Makefile file;
-
+````
 </details>
 
+The Stack Dictionary
+
+Component	File Path	Purpose
+Control Node	Your Laptop	The computer that runs the code. It connects to the Pis via SSH over the ZeroTier VPN.
+Inventory	hosts.prod	The "Address Book." Defines which IP belongs to sensor-north and groups them together.
+Playbook	site.yml	The "Sheet Music." It tells Ansible the exact order of operations (e.g., "Install GPS drivers before starting Docker").
+Roles	roles/	The "Skills." Reusable bundles of tasks (e.g., common, sensor_node).
+Virtual Env	venv/	The "Sandbox." Ensures we use a specific version of Ansible and Python to prevent compatibility issues.
