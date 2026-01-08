@@ -9,7 +9,7 @@ This document outlines the technical design of the `adsb-research-grid`. It cove
 
 The grid operates on a **Hub-and-Spoke** model. Distributed sensors collect raw RF data and stream it to a central aggregator (Tower Core) for real-time inference and storage.
 
-[![Runtime Architecture Diagram](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_runtime_v0.4.jpg)](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_runtime_v0.4.jpg)
+[![Runtime Architecture Diagram](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_runtime_v0.4.png)](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_runtime_v0.4.png)
 
 <details>
 <summary><b>🛠️ Click to view/edit Mermaid Source Code</b></summary>
@@ -83,7 +83,7 @@ graph TD
 
 We use **Ansible** to manage the entire lifecycle of the grid. This ensures that our configuration is reproducible, version-controlled, and consistent across all nodes.
 
-[![DevOps Automation Diagram](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_devops_pipeline.jpg)](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_devops_pipeline.jpg)
+[![DevOps Automation Diagram](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_devops_pipeline.png)](https://raw.githubusercontent.com/rwiren/adsb-research-grid/main/docs/assets/diagrams/architecture_devops_pipeline.png)
 
 <details>
 <summary><b>🛠️ Click to view/edit Mermaid Source Code</b></summary>
