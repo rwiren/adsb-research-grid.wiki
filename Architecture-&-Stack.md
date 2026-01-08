@@ -124,7 +124,7 @@ graph TD
 
 | Component | File Path | Purpose |
 | :--- | :--- | :--- |
-| **Control Node** | laptop etc. | The computer that runs the code. It connects to the a via SSH over the ZeroTier VPN/SDN. |
+| **Control Node** | laptop etc. | The computer that runs the code. It connects to all the nodes a via SSH over the ZeroTier VPN / SDN. |
 | **Inventory** | `hosts.prod` | The "Address Book." Defines which IP belongs to `sensor-north` and groups them together. |
 | **Playbook** | `site.yml` | The "Sheet Music." It tells Ansible the exact order of operations (e.g., "Install GPS drivers *before* starting Docker"). |
 | **Roles** | `roles/` | The "Skills." Reusable bundles of tasks (e.g., `common`, `sensor_node`). |
