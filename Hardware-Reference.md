@@ -22,7 +22,7 @@ In early 2026, we attempted to use a Raspberry Pi 3B+ as a standard monitoring n
 ### The "Smoking Gun" Benchmarks
 We performed stress tests comparing the Pi 3B+ against a Pi 4 (Sensor-North).
 
-| Metric | RPi 3B+ (Sensor-West) | RPi 4 (Sensor-North) | Impact |
+| Metric | RPi 3B+ (retired sensor-West) | RPi 4 (sensor-north) | Impact |
 | :--- | :--- | :--- | :--- |
 | **CPU Speed** | 280 events/sec | **576 events/sec** | Pi 4 is **2.05x faster** at pure calculation. |
 | **Memory Bandwidth** | 1,284 MiB/sec | **1,980 MiB/sec** | Pi 4 moves data **54% faster**. |
