@@ -1,1 +1,3 @@
-coming soon..., meanwhile see main README
+...updated here soon, meanwhile...
+
+https://github.com/rwiren/adsb-research-grid?tab=readme-ov-file#-how-to-contribute
