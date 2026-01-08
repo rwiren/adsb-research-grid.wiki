@@ -1,4 +1,3 @@
-```markdown
 # ⚡ Hardware Reference & Benchmarks
 
 This document defines the hardware standards for the `adsb-research-grid` and documents the performance benchmarks that drove these decisions.
