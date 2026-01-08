@@ -8,7 +8,7 @@ All nodes in the grid must strictly adhere to these specifications to ensure dat
 | Role | Device | Specs | Storage |
 | :--- | :--- | :--- | :--- |
 | **Tower Core** | **Raspberry Pi 5** | 16GB RAM | 1TB NVMe (PCIe) |
-| **Sensor Node** | **Raspberry Pi 4** | 2GB+ RAM | 32GB+ High Endurance SD |
+| **Sensor Node** | **Raspberry Pi 4** | 4GB+ RAM | 32GB+ High Endurance SD |
 
 > ⚠️ **Restriction:** Raspberry Pi 3B+ (and older) are **deprecated** and forbidden for sensor use due to shared USB/Ethernet bus bottlenecks.
 
