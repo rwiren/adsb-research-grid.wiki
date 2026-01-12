@@ -72,7 +72,7 @@ The central processing node located in the Keimola Lab. It does not perform radi
 * **Storage:** **32 GB** microSD (SanDisk Extreme A1)
 * **GNSS Hardware:** **SimpleRTK2B** (u-blox ZED-F9P)
     * *Protocol:* USB/UART
-    * *Timing:* Hardware PPS (Pulse Per Second) injected via GPIO.
+    * *Timing:* Stratum-2 Hardware PPS (Pulse Per Second) injected via GPIO.
 * **Radio Interface (SDR):**
     * **Device:** FlightAware Pro Stick Plus (Blue)
     * **Filter:** Built-in 1090 MHz bandpass.
