@@ -63,8 +63,8 @@ The central processing node located in the Keimola Lab. It does not perform radi
 * **Model:** Raspberry Pi 5
 * **RAM:** 16 GB LPDDR4X
 * **Storage:** 1 TB NVMe SSD (PCIe Gen 2) via Hat
-* **Power:** Official 27W USB-C PD Power Supply
-* **Key Services:** InfluxDB v2, Grafana, Chrony (NTP Server).
+* **Power:** PoE
+* **Key Services:** Mqtt, Telegraf, InfluxDB v2, OpenSearch, Grafana, Chrony (NTP Server).
 
 ### 📡 Sensor-North (The Reference Node)
 *Primary Stratum-1 Time Source & Geolocation Reference.*
@@ -73,10 +73,9 @@ The central processing node located in the Keimola Lab. It does not perform radi
 * **GNSS Hardware:** **SimpleRTK2B** (u-blox ZED-F9P)
     * *Protocol:* USB/UART
     * *Timing:* Hardware PPS (Pulse Per Second) injected via GPIO.
-* **Radio Interface (3x SDRs):**
-    1.  **FlightAware Pro Stick Plus (Blue):** 1090 MHz (Primary)
-    2.  **Jetvision (Black):** Secondary/Wideband
-    3.  **RTL-SDR v3 (Silver):** VHF/UHF General Purpose
+* **Radio Interface SDR :**
+    **FlightAware Pro Stick Plus (Blue):** 1090 MHz (Primary)
+
 * **Location:** Keimola (Lab Roof)
 
 ### 📡 Sensor-West (Hardware Verification)
@@ -95,6 +94,8 @@ The central processing node located in the Keimola Lab. It does not perform radi
 * **Model:** Raspberry Pi 4 Model B (4GB)
 * **Storage:** **16 GB** microSD (SanDisk Ultra)
 * **GNSS Hardware:** **G-STAR IV** (SiRFstarIV)
+    * *Protocol:* USB (NMEA 0183)
+    * *Timing:* Stratum-2 NTP.
 * **Radio Interface:**
     * **FlightAware Pro Stick Plus (Blue):** Optimized for 1090 MHz.
 * **Location:** Sibbo
