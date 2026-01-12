@@ -54,6 +54,31 @@ All future deployments must utilize **A1** rated cards at a minimum. **A2/V30** 
 
 ---
 
+## 🗼 The "Tower Core" (Central Hub Benchmark)
+*Date: Jan 2026 | Test Subject: Tower-Core (RPi 5 + NVMe + Hailo)*
+
+In Jan 2026, we provisioned the central aggregation node ("The Brain"). This node utilizes a Raspberry Pi 5 booting from a 1TB NVMe drive (Samsung 980 Pro) via a PCIe HAT that also houses a Hailo 8L AI accelerator.
+
+### The "AI Tax" (PCIe Bottleneck)
+Benchmarks revealed that the specific AI HAT used (**Geekworm X1004 / BM2L-AIS-H8L**) utilizes a PCIe switch (ASM1182e) to split the Pi 5's single lane between the storage and the AI chip. This switch is physically limited to **PCIe Gen 2**.
+
+| Metric | RPi 4 (Sensor-North) | RPi 5 (Native Gen 3)* | Tower-Core (With AI Hat) | Impact |
+| :--- | :--- | :--- | :--- | :--- |
+| **Disk Read Speed** | 37 MB/s (SD Card) | ~850 MB/s | **427 MB/s** | **Capped at Gen 2.** The AI HAT limits raw throughput by ~50%. |
+| **CPU Speed** (Sysbench) | 576 events/sec | ~2,800 events/sec | **4,053 events/sec** | **Massive Win.** 7x faster than Pi 4. Cooling is highly effective. |
+| **Random I/O** (IOPS) | ~1,500 IOPS | ~50,000 IOPS | **~45,000 IOPS** | **Responsiveness is unaffected.** Still 30x snappier than SD cards. |
+
+*\*Reference RPi 5 score without HATs.*
+
+### Component Analysis
+* **Storage:** Samsung 980 Pro 1TB (Overkill, but durable).
+* **AI Hardware:** Hailo 8L (BM2L-AIS-H8L).
+* **Bottleneck:** The PCIe Switch on the HAT enforces a **5.0 GT/s (Gen 2)** limit, preventing the NVMe from reaching its potential 8.0 GT/s (Gen 3) speeds.
+
+**Conclusion:** While the Tower Core loses ~400 MB/s of potential sequential read speed, this is an acceptable trade-off. The **Random I/O (IOPS)**—which matters most for InfluxDB and Docker responsiveness—remains excellent. The CPU score (4,000+) indicates the node has ample headroom to run both the Data Lake and future real-time AI inference models simultaneously.
+
+---
+
 ## 📂 Fleet Configuration Detail
 
 The sensors operate as headless collection units. Note the variations in storage and GNSS hardware, which are handled via Ansible variables (`udev` rules).
