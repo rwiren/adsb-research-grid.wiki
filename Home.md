@@ -34,9 +34,9 @@ View the interactive coverage map and real-time geometry metrics. You can use th
 | Node | Role | Hardware | Location | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | **Tower Core** | Aggregator | RPi 5 (16GB) + 1TB NVMe | Keimola (Lab) | 🟢 **Active** |
-| **Sensor-North** | RTK Base | RPi 4 (4GB) + 3x SDR | Keimola | 🟢 **Active** |
-| **Sensor-West** | Monitor | RPi 4 (Planned) | Jorvas | 🟡 *Upgrading* |
-| **Sensor-East** | Monitor | RPi 4 (Planned) | Sibbo | ⚪ *Planned* |
+| **Sensor-North** | RTK Base | RPi 4 (4GB) + SDR | Keimola | 🟢 **Active** |
+| **Sensor-West** | Monitor | RPi 4 (4GB) + SDR | Jorvas | 🟢 **Active** (will be moved) |
+| **Sensor-East** | Monitor | RPi 4 (4GB) + SDR | Sibbo | 🟢 **Active** |
 
 ## 🚀 Quick Links
 * [📂 Repository Root](https://github.com/rwiren/adsb-research-grid)
