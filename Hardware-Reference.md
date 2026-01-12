@@ -66,16 +66,17 @@ The central processing node located in the Keimola Lab. It does not perform radi
 * **Power:** PoE
 * **Key Services:** Mqtt, Telegraf, InfluxDB v2, OpenSearch, Grafana, Chrony (NTP Server).
 
-### 📡 Sensor-North (The Reference Node)
+### 📡 Sensor-North (The Reference Node, next to airport)
 *Primary Stratum-1 Time Source & Geolocation Reference.*
 * **Model:** Raspberry Pi 4 Model B (4GB)
 * **Storage:** **32 GB** microSD (SanDisk Extreme A1)
 * **GNSS Hardware:** **SimpleRTK2B** (u-blox ZED-F9P)
     * *Protocol:* USB/UART
     * *Timing:* Hardware PPS (Pulse Per Second) injected via GPIO.
-* **Radio Interface SDR :**
-    **FlightAware Pro Stick Plus (Blue):** 1090 MHz (Primary)
-
+* **Radio Interface (SDR):**
+    * **Device:** FlightAware Pro Stick Plus (Blue)
+    * **Filter:** Built-in 1090 MHz bandpass.
+    * **RF Gain:** **15.7 dB** (Max: 49.6) - Aggressively reduced to prevent clipping from airplane close proximity.
 * **Location:** Keimola (Lab Roof)
 
 ### 📡 Sensor-West (Hardware Verification)
@@ -86,7 +87,8 @@ The central processing node located in the Keimola Lab. It does not perform radi
     * *Protocol:* USB (NMEA 0183)
     * *Timing:* Stratum-2 NTP.
 * **Radio Interface:**
-    * **RTL-SDR v3 (Silver):** Wideband verification.
+    * **Device:** RTL-SDR v3 (Silver)
+    * **RF Gain:** **40.2 dB** (Max: 49.6) - Optimized for wideband sensitivity.
 * **Location:** Jorvas (High-tech Center area)
 
 ### 📡 Sensor-East (Remote Monitor)
@@ -97,7 +99,8 @@ The central processing node located in the Keimola Lab. It does not perform radi
     * *Protocol:* USB (NMEA 0183)
     * *Timing:* Stratum-2 NTP.
 * **Radio Interface:**
-    * **FlightAware Pro Stick Plus (Blue):** Optimized for 1090 MHz.
+    * **Device:** FlightAware Pro Stick Plus (Blue)
+    * **RF Gain:** **20.7 dB** (Max: 49.6) - Significantly reduced to balance LNA noise floor.
 * **Location:** Sibbo
 
 ---
