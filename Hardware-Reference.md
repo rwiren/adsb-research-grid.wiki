@@ -2,7 +2,7 @@
 
 This document defines the hardware standards for the `adsb-research-grid` and documents the performance benchmarks that drove these decisions.
 
-## 🏆 Current Hardware Standard (v0.4.0) (more detailed description below)
+## 🏆 Current Hardware Standard (v0.4.0) (Fleet Configuration Details below)
 All nodes in the grid must strictly adhere to these specifications to ensure data integrity.
 
 | Role | Device | Specs | Storage |
