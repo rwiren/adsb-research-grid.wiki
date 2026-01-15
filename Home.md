@@ -40,5 +40,5 @@ View the interactive coverage map and real-time geometry metrics. You can use th
 
 ## 🚀 Quick Links
 * [📂 Repository Root](https://github.com/rwiren/adsb-research-grid)
-* [📊 Latest Reports](../tree/docs/showcase/latest)
+* [📊 Latest Reports](https://github.com/rwiren/adsb-research-grid/tree/main/docs/showcase/latest)
 * [🛠 Ansible Inventory](../tree/main/infra/ansible/inventory)
