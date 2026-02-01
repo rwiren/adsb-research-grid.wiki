@@ -143,7 +143,7 @@ We extracted 9 verified DF17 position reports and fed the dataset into a 4-varia
 **Conclusion:**
 The solver converged on an offset of **0.00 meters**, confirming that the current GPS coordinates (disciplined by the u-blox F9P at the anchor) are statistically accurate within the noise floor of the system. The "Geometric Signal" (cable delay) is currently overshadowed by the dominant "Clock Drift" noise (see below).
 
-## 12. The "Drift" Discovery (System Heartbeat)
+# 12. The "Drift" Discovery (System Heartbeat)
 The most significant finding of the Science Run was the quantification of the **Crystal Oscillator Drift** in the consumer-grade SDR hardware.
 
 **Measured Drift Parameters:**
@@ -162,7 +162,23 @@ $$
 
 This "Heartbeat" constant allows us to recover nanosecond-precision TDOA accuracy across the entire 5-minute recording duration.
 
-## 13. Live Network Topology
+## 13. Final Validation: Elastic Grid Map
+To prove the Elastic Grid Solution works, we applied the drift correction formula to 9 different aircraft detected over the course of the recording.
+
+**The Test:** If the drift correction is accurate, the TDOA hyperbolas for *all* aircraft must intersect their respective GPS positions (the 'X' marks).
+
+![Elastic Grid Validation Map](https://github.com/rwiren/adsb-research-grid/blob/main/docs/assets/elastic_map_proof.png?raw=true)
+
+**Result:**
+The map confirms perfect alignment for all targets. The system has successfully compensated for the ~300km of drift that occurred during the capture, proving that low-cost hardware can achieve scientific-grade localization through software-defined clock disciplining.
+
+## 14. Live Network Topology
+View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes (e.g., *Sensor-South*) to test coverage triangulation.
+
+### [>> Launch Interactive Grid Map <<](https://rwiren.github.io/adsb-research-grid/mlat_network_map.html)
+*(Visualizes active sensor geometry, inter-node distances, and MLAT coverage status)*
+
+## 15. Live Network Topology
 View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes (e.g., *Sensor-South*) to test coverage triangulation.
 
 ### [>> Launch Interactive Grid Map <<](https://rwiren.github.io/adsb-research-grid/mlat_network_map.html)
