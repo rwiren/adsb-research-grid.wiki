@@ -1,5 +1,31 @@
 # Science Run: Raw I/Q Data Capture & TDOA Synchronization
 
+## 📋 Table of Contents
+1. [Objective: TDOA Localization](#1-objective-tdoa-localization)
+2. [The Problem: Decoded vs. Raw Data](#2-the-problem-decoded-vs-raw-data)
+3. [The Solution: Raw I/Q Recording](#3-the-solution-raw-iq-recording)
+   - [Methodology: Cross-Correlation](#methodology-cross-correlation)
+4. [Technical Constraints: The "Data Tsunami"](#4-technical-constraints-the-data-tsunami)
+   - [The Math](#the-math)
+   - [Data Comparison](#data-comparison)
+5. [Operational Strategy: "Store-and-Forward"](#5-operational-strategy-store-and-forward)
+6. [Network Performance Benchmark (2026-02-01)](#6-network-performance-benchmark-2026-02-01)
+7. [TDOA Synchronization Results (2026-02-01)](#7-tdoa-synchronization-results-2026-02-01)
+8. [Visual Verification (Signal Alignment)](#8-visual-verification-signal-alignment)
+9. [Hyperbolic Localization Proof (The Map)](#9-hyperbolic-localization-proof-the-map)
+10. [Calibration Constants (Derived 2026-02-01)](#10-calibration-constants-derived-2026-02-01)
+11. [Inverse Multilateration (Reverse Engineering Experiment)](#11-inverse-multilateration-reverse-engineering-experiment)
+12. [The "Drift" Discovery (System Heartbeat)](#12-the-drift-discovery-system-heartbeat)
+13. [Final Validation: Triangulation Geometry](#13-final-validation-triangulation-geometry)
+14. [Live Network Topology](#14-live-network-topology)
+15. [Hardware Considerations: RTC vs. GNSS](#15-hardware-considerations-rtc-vs-gnss)
+    - [15.1 The Role of DS3231 (TCXO RTC)](#151-the-role-of-ds3231-tcxo-rtc)
+    - [15.2 The Role of GNSS PPS (The Anchor)](#152-the-role-of-gnss-pps-the-anchor)
+16. [Final Conclusion](#16-final-conclusion)
+17. [Acknowledgements](#17-acknowledgements)
+
+---
+
 ## 1. Objective: TDOA Localization
 The ultimate goal of the "Science Run" is **Time Difference of Arrival (TDOA)** localization. While standard ADS-B logging tracks *what* an aircraft says (telemetry), TDOA allows us to pinpoint the physical location of the signal source based on the speed of light. This is the only method capable of verifying the physical position of a transmitter, making it critical for detecting GPS/ADS-B spoofing attacks.
 
