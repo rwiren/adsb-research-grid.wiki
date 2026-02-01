@@ -89,3 +89,23 @@ The following plot visualizes the successful synchronization. It displays a 10ms
     * **West (Green)** has a massive spike at index ~13,200.
     * **East (Red)** has massive spikes at indices ~14,800 and ~17,000.
     * *Conclusion:* This confirms we are receiving signals from different aircraft that are physically closer to specific sensors (Near-Far problem), yet the background signals allow us to lock the grid time to the nanosecond.
+
+## 10. Calibration Constants (Derived 2026-02-01)
+To align the sensor grid for Multilateration (MLAT), the following time corrections must be applied to all raw timestamps from the `20260201_1303` run.
+
+**Reference:**
+* **Aircraft:** Lufthansa A320 (ICAO: `3C64A6`)
+* **Packet:** DF17 Extended Squitter (`8D3C64A6EA040930013C006DAA7A`)
+* **Timestamp:** Sample 309,495 (North)
+
+**Clock Corrections:**
+| Sensor | Start Offset (Measured) | Geometry Correction (ToF) | **FINAL CALIBRATION CONSTANT** |
+| :--- | :--- | :--- | :--- |
+| **North** | 0 ms (Master) | 0 ms | **0 ms** |
+| **West** | -3691.89 ms | +0.02 ms | **-3691.9108 ms** |
+| **East** | -3926.92 ms | +0.03 ms* | **-3926.9500 ms*** |
+
+* *Note: East constant estimated based on similar geometry; pending DF17 confirmation on East file.*
+
+**Usage:**
+`True_Time = Timestamp_West - 3691.9108 ms`
