@@ -47,6 +47,19 @@ We limit "Science Runs" to 5-minute snapshots. This duration is chosen due to th
 ## 6. Summary
 The purpose of these snapshots is to verify that the grid can be synchronized to the nanosecond. Proving this capability allows us to perform targeted runs—triggering recording only when a suspected spoofer is detected—rather than recording continuously.
 
+## 8. Network Performance (Benchmark: 2026-02-01)
+During the "Science Run" (1.2 GB per sensor), we observed the following transfer speeds via `rsync` over SSH:
+
+| Sensor | Connection | Speed | Transfer Time | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **West (Jorvas)** | Ethernet + 4G | 1.09 MB/s | ~18 min | Stable. Limited by 4G Uplink / SSH CPU. |
+| **East (Sibbo)** | WiFi + 5G | ~0.5 - 1.2 MB/s | ~40 min* | Unstable. Connection drops required resume (`-P`). |
+| **North (Home)** | Local WiFi | **2.71 MB/s** | ~7 min | **Fastest.** ~2.5x faster than remote nodes. |
+
+* *Note:* East transfer time includes retries due to connection timeouts.
+
+**Conclusion:** While North is significantly faster due to LAN proximity, it does not reach full 5Ghz WiFi potential (>15 MB/s). The bottleneck across the grid appears to be the **Raspberry Pi CPU encryption overhead (SSH/VPN)** rather than raw link bandwidth.
+
 
 
 ## 9. TDOA Synchronization Results (2026-02-01)
