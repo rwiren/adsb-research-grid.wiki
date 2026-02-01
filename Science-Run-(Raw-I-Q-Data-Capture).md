@@ -52,13 +52,13 @@ During the "Science Run" (1.2 GB per sensor), we observed the following transfer
 
 | Sensor | Connection | Speed | Transfer Time | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **West (Jorvas)** | Ethernet + 4G | 1.09 MB/s | ~18 min | Stable. Limited by 4G Uplink / SSH CPU. |
+| **West (Jorvas)** | Ethernet | 1.09 MB/s | ~18 min | Stable. Limited by long PoE cable ? / SSH CPU. |
 | **East (Sibbo)** | WiFi + 5G | ~0.5 - 1.2 MB/s | ~40 min* | Unstable. Connection drops required resume (`-P`). |
 | **North (Home)** | Local WiFi | **2.71 MB/s** | ~7 min | **Fastest.** ~2.5x faster than remote nodes. |
 
 * *Note:* East transfer time includes retries due to connection timeouts.
 
-**Conclusion:** While North is significantly faster due to LAN proximity, it does not reach full 5Ghz WiFi potential (>15 MB/s). The bottleneck across the grid appears to be the **Raspberry Pi CPU encryption overhead (SSH/VPN)** rather than raw link bandwidth.
+**Conclusion:** While North is significantly faster due to LAN proximity, it does not reach full 5Ghz WiFi potential (>15 MB/s). The bottleneck across the grid appears to be the **Raspberry Pi CPU encryption overhead (SSH/VPN)** rather than raw link bandwidth. Also note that all traffic between the nodes were over ZeroTier VPN - SDN encryption.
 
 
 
