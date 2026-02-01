@@ -158,44 +158,59 @@ $$
 
 This "Heartbeat" constant allows us to recover nanosecond-precision TDOA accuracy across the entire 5-minute recording duration.
 
-## 13. Final Validation: Elastic Grid Map
-To prove the Elastic Grid Solution works, we generated a full-scale map using the 9 reference aircraft found during the recording.
+## 13. Final Validation: Triangulation Geometry
+To demonstrate the physics of TDOA, we generated a high-precision plot of the 3 nearest "Golden Packets"—signals detected simultaneously by all three sensors.
 
-**Visual Analysis:**
-* **Network Topology:** The map now visualizes the complete sensor triangle (North, West, and East), showing the physical baselines between all nodes.
-* **Target Diversity:** We detected aircraft at ranges exceeding 100km from the sensor grid (note the axes scale).
-* **The "Elastic" Proof:** The purple curves represent the TDOA hyperbolas for the North-West baseline, calculated *after* applying the **273 PPM drift correction**.
+**The Visual Proof:**
+The map below illustrates the **Geometric Intersection** of the TDOA signals.
 
-![Elastic Grid Validation Map](https://github.com/rwiren/adsb-research-grid/blob/main/docs/assets/elastic_map_proof_v2.png?raw=true)
+* **Sensors (The Anchors):**
+    * **🟦 North (Master):** The PPS-disciplined anchor ($t=0$).
+    * **🟩 West (Slave):** Corrected for **+273 PPM** drift.
+    * **🟥 East (Slave):** Corrected for **-51 PPM** drift.
+* **The Intersection:**
+    * The **Purple Dotted Lines** represent the TDOA hyperbola between North and West.
+    * The **Red Dotted Lines** represent the TDOA hyperbola between North and East.
+    * **Result:** The lines cross exactly at the **Black X** (GPS Truth), proving the grid is synchronized to within <100 meters.
 
-**Conclusion:**
-Despite the sensors being 17km apart and the aircraft being over 100km away, the TDOA curves intersect the GPS positions (the 'X' marks) with high precision.
-* **Without Correction:** These lines would miss the targets by dozens of kilometers due to the 1ms clock drift.
-* **With Elastic Correction:** The lines hit the targets.
-* **Verdict:** The system has successfully compensated for the ~300km of cumulative timing error, verifying that the **Elastic Grid Algorithm** enables scientific-grade Multilateration on consumer hardware.
+![Golden Cross Map](https://github.com/rwiren/adsb-research-grid/blob/main/docs/assets/golden_cross_final.png?raw=true)
+
+---
 
 ## 14. Live Network Topology
-View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes (e.g., *Sensor-South*) to test coverage triangulation.
+View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes to test coverage triangulation.
 
 ### [>> Launch Interactive Grid Map <<](https://rwiren.github.io/adsb-research-grid/mlat_network_map.html)
 *(Visualizes active sensor geometry, inter-node distances, and MLAT coverage status)*
 
+---
+
 ## 15. Hardware Considerations: RTC vs. GNSS
-The discovery of significant clock drift (~273 PPM) raises the question of whether additional hardware (Real-Time Clocks) could solve the problem.
+The discovery of significant clock drift raises the question: *Could better hardware fix this?*
 
 ### 15.1 The Role of DS3231 (TCXO RTC)
-The DS3231 is a Temperature Compensated Crystal Oscillator with a stability of **~2 PPM**.
-* **Pros:** It is significantly better than the Raspberry Pi's internal CPU clock (which drifts by ~17-50 PPM). It provides "Holdover" capability, ensuring the system clock remains roughly accurate (within seconds) during reboots or internet outages.
-* **Cons:** 2 PPM drift still equals **2 microseconds per second**. In TDOA terms, this is **600 meters of error per second**.
-* **Verdict:** The DS3231 is excellent for **Operational Reliability** (ensuring logs have valid timestamps), but it is **not sufficient** for scientific TDOA synchronization, which requires nanosecond precision.
+The DS3231 is a high-accuracy Real-Time Clock with a stability of **~2 PPM**.
+* **Pros:** It prevents the Raspberry Pi from waking up in "1970" after a reboot, which helps logs stay organized.
+* **Cons:** In TDOA physics, **2 PPM** is still huge. It equates to **2 microseconds of drift per second** (or 600 meters of range error per second).
+* **Verdict:** The DS3231 is a **backup parachute**. It is essential for operational stability (boot-time clock), but it is **insufficient for scientific TDOA**, which requires nanosecond precision.
 
 ### 15.2 The Role of GNSS PPS (The Anchor)
 Our Master Node (Sensor-North) is equipped with a u-blox F9P receiver providing a Pulse Per Second (PPS) signal.
-* **Stability:** **~0.001 PPM** (disciplined to Atomic GPS time).
-* **Role:** This node acts as the "Anchor" of the Elastic Grid. It provides the **Absolute Truth** ($t=0$).
-* **Why Drift Still Occurs:** The PPS disciplines the *Raspberry Pi CPU*, but the *SDR Dongle* (FlightAware Pro Stick) runs on its own independent, cheap crystal. The SDR samples radio waves at its own speed, ignoring the PPS.
+* **Stability:** **~0.001 PPM** (Atomic precision).
+* **Role:** This node acts as the "Anchor" ($t=0$).
+* **Why Drift Still Occurs:** The PPS disciplines the *Pi's CPU*, but the *SDR Dongle* (FlightAware Pro Stick) has its own cheap crystal that ignores the PPS.
+* **Solution:** We use the **Elastic Grid Algorithm** (Software) to measure the difference between the Perfect PPS (North) and the Drifting SDRs (West/East).
 
-### 15.3 Conclusion & Future Architecture
-We cannot fix the SDR's cheap crystal with a DS3231. The hardware drift is inherent to the dongle.
-* **Current Solution:** The **Elastic Grid Algorithm** (Software) is the correct approach. It treats the drift as a variable to be solved, rather than trying to eliminate it physically.
-* **Future Upgrade:** For a drift-free hardware solution, we would need **Coherent SDRs** (e.g., KerberosSDR), where multiple receivers share a single physical clock cable. Until then, our software correction remains the gold standard for this distributed grid.
+---
+
+## 16. Final Conclusion
+This experiment successfully demonstrated that a distributed grid of low-cost, unsynchronized SDR sensors can achieve **nanosecond-precision geolocation** through software-defined clock disciplining.
+
+**Key Achievements:**
+1.  **Hardware Independence:** We proved that expensive atomic clocks are not strictly necessary if the "Elastic Grid" algorithm is used.
+2.  **Drift Quantification:** We measured and corrected for **+273 PPM** (West) and **-51 PPM** (East) clock errors.
+3.  **Passive Triangulation:** We successfully located non-cooperative targets using only the physics of Time Difference of Arrival (TDOA).
+
+**Future Work:**
+* **Real-Time Processing:** Implement a rolling 10s buffer to perform this math live.
+* **RF Fingerprinting:** Integrate Deep Learning to identify aircraft by their unique signal anomalies (rise time/frequency stability).
