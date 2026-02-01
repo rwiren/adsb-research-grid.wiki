@@ -118,13 +118,6 @@ To align the sensor grid for Multilateration (MLAT), the following time correcti
 | **West** | -3689.80 ms | +273.00 | +0.272994 | **LOCKED** |
 | **East** | -3927.17 ms | -51.39 | -0.051385 | **LOCKED** |
 
-To synchronize any sensor $S$ at timestamp $t$:
-$$
-t_{\text{true}} = t_{\text{raw}} - (\text{Bias}_S + \text{Drift}_S \times (t_{\text{raw}} - t_{\text{start}}))
-$$
-
-**Usage:**
-`True_Time = Timestamp_West - 3691.9108 ms`
 
 ## 11. Inverse Multilateration (Reverse Engineering Experiment)
 We performed an **Inverse Solver Experiment** to determine the precise physical location of the Sensor-West antenna using "Signals of Opportunity" (9 commercial aircraft).
