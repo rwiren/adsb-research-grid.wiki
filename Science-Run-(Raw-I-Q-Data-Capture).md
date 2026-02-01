@@ -185,3 +185,23 @@ View the interactive coverage map and real-time geometry metrics. You can use th
 
 ### [>> Launch Interactive Grid Map <<](https://rwiren.github.io/adsb-research-grid/mlat_network_map.html)
 *(Visualizes active sensor geometry, inter-node distances, and MLAT coverage status)*
+
+## 15. Hardware Considerations: RTC vs. GNSS
+The discovery of significant clock drift (~273 PPM) raises the question of whether additional hardware (Real-Time Clocks) could solve the problem.
+
+### 15.1 The Role of DS3231 (TCXO RTC)
+The DS3231 is a Temperature Compensated Crystal Oscillator with a stability of **~2 PPM**.
+* **Pros:** It is significantly better than the Raspberry Pi's internal CPU clock (which drifts by ~17-50 PPM). It provides "Holdover" capability, ensuring the system clock remains roughly accurate (within seconds) during reboots or internet outages.
+* **Cons:** 2 PPM drift still equals **2 microseconds per second**. In TDOA terms, this is **600 meters of error per second**.
+* **Verdict:** The DS3231 is excellent for **Operational Reliability** (ensuring logs have valid timestamps), but it is **not sufficient** for scientific TDOA synchronization, which requires nanosecond precision.
+
+### 15.2 The Role of GNSS PPS (The Anchor)
+Our Master Node (Sensor-North) is equipped with a u-blox F9P receiver providing a Pulse Per Second (PPS) signal.
+* **Stability:** **~0.001 PPM** (disciplined to Atomic GPS time).
+* **Role:** This node acts as the "Anchor" of the Elastic Grid. It provides the **Absolute Truth** ($t=0$).
+* **Why Drift Still Occurs:** The PPS disciplines the *Raspberry Pi CPU*, but the *SDR Dongle* (FlightAware Pro Stick) runs on its own independent, cheap crystal. The SDR samples radio waves at its own speed, ignoring the PPS.
+
+### 15.3 Conclusion & Future Architecture
+We cannot fix the SDR's cheap crystal with a DS3231. The hardware drift is inherent to the dongle.
+* **Current Solution:** The **Elastic Grid Algorithm** (Software) is the correct approach. It treats the drift as a variable to be solved, rather than trying to eliminate it physically.
+* **Future Upgrade:** For a drift-free hardware solution, we would need **Coherent SDRs** (e.g., KerberosSDR), where multiple receivers share a single physical clock cable. Until then, our software correction remains the gold standard for this distributed grid.
