@@ -214,3 +214,12 @@ This experiment successfully demonstrated that a distributed grid of low-cost, u
 **Future Work:**
 * **Real-Time Processing:** Implement a rolling 10s buffer to perform this math live.
 * **RF Fingerprinting:** Integrate Deep Learning to identify aircraft by their unique signal anomalies (rise time/frequency stability).
+
+---
+
+## 17. Acknowledgements
+The high-precision ground truth and sensor positioning used throughout this research were made possible through the **FINPOS RTK Service**. 
+
+Special thanks to the **National Land Survey of Finland (Maanmittauslaitos)** for granting a scientific account for their service to support this academic study. Their high-fidelity correction data was instrumental in validating the nanosecond-level timing precision of our Elastic Grid.
+
+* **Service:** [NLS Finland - FINPOS RTK](https://www.maanmittauslaitos.fi/en/finpos/rtk)
