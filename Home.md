@@ -35,7 +35,7 @@ View the interactive coverage map and real-time geometry metrics. You can use th
 | :--- | :--- | :--- | :--- | :--- |
 | **Tower Core** | Aggregator | RPi 5 (16GB) + 1TB NVMe | Keimola (Lab) | 🟢 **Active** |
 | **Sensor-North** | RTK Base | RPi 4 (4GB) + SDR | Keimola | 🟢 **Active** |
-| **Sensor-West** | Monitor | RPi 4 (4GB) + SDR | Jorvas | 🟢 **Active** (will be moved) |
+| **Sensor-West** | Monitor | RPi 4 (4GB) + SDR | Jorvas | 🟢 **Active**  |
 | **Sensor-East** | Monitor | RPi 4 (4GB) + SDR | Sibbo | 🟢 **Active** |
 
 ## 🚀 Quick Links
