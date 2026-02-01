@@ -157,7 +157,7 @@ A drift of 273 PPM means the grid de-synchronizes by **1 millisecond every 3.6 s
 We have established a dynamic correction formula. To synchronize any timestamp ($t$) in the recording, the following correction must be applied:
 
 $$
-\text{True\_Time} = t_{\text{raw}} - (3689.8026 + 0.272994 \times (t_{\text{raw}} - t_{\text{start}}))
+\text{True\\_Time} = t_{\text{raw}} - (3689.8026 + 0.272994 \times (t_{\text{raw}} - t_{\text{start}}))
 $$
 
 This "Heartbeat" constant allows us to recover nanosecond-precision TDOA accuracy across the entire 5-minute recording duration.
