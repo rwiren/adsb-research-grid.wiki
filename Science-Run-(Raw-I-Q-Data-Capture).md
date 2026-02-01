@@ -80,7 +80,7 @@ The algorithm identified a unique "Fingerprint" signal in the Master Node (North
 ## 8. Visual Verification
 The following plot visualizes the successful synchronization. It displays a 10ms window of raw I/Q amplitude from all three sensors *after* applying the calculated time offsets.
 
-![TDOA Synchronization Proof](docs/assets/sync_proof.png)
+![TDOA Synchronization Proof](https://github.com/rwiren/adsb-research-grid/blob/main/docs/assets/sync_proof.png)
 
 **Deep Analysis of Plot:**
 1.  **Temporal Alignment:** The signals at the far left (index ~1,500) and the cluster at the right (index ~19,000) show distinct pulses occurring at the exact same relative sample time across all three graphs. This confirms the TDOA math is correct.
