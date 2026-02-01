@@ -46,3 +46,24 @@ We limit "Science Runs" to 5-minute snapshots. This duration is chosen due to th
 
 ## 6. Summary
 The purpose of these snapshots is to verify that the grid can be synchronized to the nanosecond. Proving this capability allows us to perform targeted runs—triggering recording only when a suspected spoofer is detected—rather than recording continuously.
+
+
+
+## 9. TDOA Synchronization Results (2026-02-01)
+We successfully performed a "Blind Synchronization" of the full grid using post-processing Cross-Correlation.
+
+**Test Conditions:**
+* **Tag:** `20260201_1303`
+* **Duration:** 300s
+* **Sample Rate:** 2 Msps
+
+**Correlation Results:**
+The algorithm identified a unique "Fingerprint" signal in the Master Node (North) and successfully located it in the remote nodes despite variable start-up latencies.
+
+| Link | Correlation Strength | Time Offset (ms) | Status |
+| :--- | :--- | :--- | :--- |
+| **North ↔ West** | 31.23 (Strong) | -3691.89 ms | 🔒 LOCKED |
+| **North ↔ East** | **113.89 (Very Strong)** | -3926.92 ms | 🔒 LOCKED |
+
+**Conclusion:**
+The grid has a variable start-up latency of ~3-4 seconds due to SSH/Network propagation. However, the signal integrity is high enough to perform post-hoc synchronization with sub-sample precision.
