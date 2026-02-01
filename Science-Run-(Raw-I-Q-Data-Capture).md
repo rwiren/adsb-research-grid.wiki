@@ -156,9 +156,11 @@ A drift of 273 PPM means the grid de-synchronizes by **1 millisecond every 3.6 s
 **The "Elastic Grid" Solution:**
 We have established a dynamic correction formula. To synchronize any timestamp ($t$) in the recording, the following correction must be applied:
 
+```text
 $$
 \text{True\_Time} = t_{\text{raw}} - (3689.8026 + 0.272994 \times (t_{\text{raw}} - t_{\text{start}}))
 $$
+```
 
 This "Heartbeat" constant allows us to recover nanosecond-precision TDOA accuracy across the entire 5-minute recording duration.
 
@@ -173,12 +175,6 @@ To prove the Elastic Grid Solution works, we applied the drift correction formul
 The map confirms perfect alignment for all targets. The system has successfully compensated for the ~300km of drift that occurred during the capture, proving that low-cost hardware can achieve scientific-grade localization through software-defined clock disciplining.
 
 ## 14. Live Network Topology
-View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes (e.g., *Sensor-South*) to test coverage triangulation.
-
-### [>> Launch Interactive Grid Map <<](https://rwiren.github.io/adsb-research-grid/mlat_network_map.html)
-*(Visualizes active sensor geometry, inter-node distances, and MLAT coverage status)*
-
-## 15. Live Network Topology
 View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes (e.g., *Sensor-South*) to test coverage triangulation.
 
 ### [>> Launch Interactive Grid Map <<](https://rwiren.github.io/adsb-research-grid/mlat_network_map.html)
