@@ -111,14 +111,17 @@ To align the sensor grid for Multilateration (MLAT), the following time correcti
 * **Packet:** DF17 Extended Squitter (`8D3C64A6EA040930013C006DAA7A`)
 * **Timestamp:** Sample 309,495 (North)
 
-**Clock Corrections:**
-| Sensor | Start Offset (Measured) | Geometry Correction (ToF) | **FINAL CALIBRATION CONSTANT** |
-| :--- | :--- | :--- | :--- |
-| **North** | 0 ms (Master) | 0 ms | **0 ms** |
-| **West** | -3691.89 ms | +0.02 ms | **-3691.9108 ms** |
-| **East** | -3926.92 ms | +0.03 ms* | **-3926.9500 ms*** |
+**Clock Corrections (Elastic Model):**
+| Sensor | Initial Bias ($t=0$) | Drift Rate (PPM) | Drift Rate (ms/sec) | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **North** | 0 ms | 0.00 | 0.000000 | **MASTER (PPS)** |
+| **West** | -3689.80 ms | +273.00 | +0.272994 | **LOCKED** |
+| **East** | -3927.17 ms | -51.39 | -0.051385 | **LOCKED** |
 
-* *Note: East constant estimated based on similar geometry; pending DF17 confirmation on East file.*
+To synchronize any sensor $S$ at timestamp $t$:
+$$
+t_{\text{true}} = t_{\text{raw}} - (\text{Bias}_S + \text{Drift}_S \times (t_{\text{raw}} - t_{\text{start}}))
+$$
 
 **Usage:**
 `True_Time = Timestamp_West - 3691.9108 ms`
