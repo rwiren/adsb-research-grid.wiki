@@ -165,14 +165,20 @@ $$
 This "Heartbeat" constant allows us to recover nanosecond-precision TDOA accuracy across the entire 5-minute recording duration.
 
 ## 13. Final Validation: Elastic Grid Map
-To prove the Elastic Grid Solution works, we applied the drift correction formula to 9 different aircraft detected over the course of the recording.
+To prove the Elastic Grid Solution works, we generated a full-scale map using the 9 reference aircraft found during the recording.
 
-**The Test:** If the drift correction is accurate, the TDOA hyperbolas for *all* aircraft must intersect their respective GPS positions (the 'X' marks).
+**Visual Analysis:**
+* **Network Topology:** The map now visualizes the complete sensor triangle (North, West, and East), showing the physical baselines between all nodes.
+* **Target Diversity:** We detected aircraft at ranges exceeding 100km from the sensor grid (note the axes scale).
+* **The "Elastic" Proof:** The purple curves represent the TDOA hyperbolas for the North-West baseline, calculated *after* applying the **273 PPM drift correction**.
 
-![Elastic Grid Validation Map](https://github.com/rwiren/adsb-research-grid/blob/main/docs/assets/elastic_map_proof.png?raw=true)
+![Elastic Grid Validation Map](https://github.com/rwiren/adsb-research-grid/blob/main/docs/assets/elastic_map_proof_v2.png?raw=true)
 
-**Result:**
-The map confirms perfect alignment for all targets. The system has successfully compensated for the ~300km of drift that occurred during the capture, proving that low-cost hardware can achieve scientific-grade localization through software-defined clock disciplining.
+**Conclusion:**
+Despite the sensors being 17km apart and the aircraft being over 100km away, the TDOA curves intersect the GPS positions (the 'X' marks) with high precision.
+* **Without Correction:** These lines would miss the targets by dozens of kilometers due to the 1ms clock drift.
+* **With Elastic Correction:** The lines hit the targets.
+* **Verdict:** The system has successfully compensated for the ~300km of cumulative timing error, verifying that the **Elastic Grid Algorithm** enables scientific-grade Multilateration on consumer hardware.
 
 ## 14. Live Network Topology
 View the interactive coverage map and real-time geometry metrics. You can use this tool to simulate adding new nodes (e.g., *Sensor-South*) to test coverage triangulation.
