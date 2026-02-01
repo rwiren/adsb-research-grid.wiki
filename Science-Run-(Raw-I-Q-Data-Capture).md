@@ -143,7 +143,7 @@ We extracted 9 verified DF17 position reports and fed the dataset into a 4-varia
 **Conclusion:**
 The solver converged on an offset of **0.00 meters**, confirming that the current GPS coordinates (disciplined by the u-blox F9P at the anchor) are statistically accurate within the noise floor of the system. The "Geometric Signal" (cable delay) is currently overshadowed by the dominant "Clock Drift" noise (see below).
 
-# 12. The "Drift" Discovery (System Heartbeat)
+## 12. The "Drift" Discovery (System Heartbeat)
 The most significant finding of the Science Run was the quantification of the **Crystal Oscillator Drift** in the consumer-grade SDR hardware.
 
 **Measured Drift Parameters:**
@@ -156,11 +156,9 @@ A drift of 273 PPM means the grid de-synchronizes by **1 millisecond every 3.6 s
 **The "Elastic Grid" Solution:**
 We have established a dynamic correction formula. To synchronize any timestamp ($t$) in the recording, the following correction must be applied:
 
-```text
 $$
 \text{True\_Time} = t_{\text{raw}} - (3689.8026 + 0.272994 \times (t_{\text{raw}} - t_{\text{start}}))
 $$
-```
 
 This "Heartbeat" constant allows us to recover nanosecond-precision TDOA accuracy across the entire 5-minute recording duration.
 
